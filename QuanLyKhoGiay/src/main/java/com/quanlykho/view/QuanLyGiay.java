@@ -93,6 +93,10 @@ public class QuanLyGiay extends JPanel {
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.getTableHeader().setFont(new Font("Dialog", Font.BOLD, 12));
         table.getTableHeader().setReorderingAllowed(false);
+        int[] doRongCot = {65, 250, 65, 120, 80, 75, 70, 90, 95, 100};
+        for (int i = 0; i < doRongCot.length; i++) {
+            table.getColumnModel().getColumn(i).setPreferredWidth(doRongCot[i]);
+        }
 
         JScrollPane scroll = new JScrollPane(table);
         scroll.setBorder(BorderFactory.createCompoundBorder(

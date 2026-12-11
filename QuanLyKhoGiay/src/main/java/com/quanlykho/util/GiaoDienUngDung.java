@@ -3,6 +3,7 @@ package com.quanlykho.util;
 import com.formdev.flatlaf.FlatLightLaf;
 import com.formdev.flatlaf.FlatClientProperties;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Insets;
 import javax.swing.UIManager;
@@ -37,7 +38,10 @@ public final class GiaoDienUngDung {
             UIManager.put("Table.alternateRowColor", new Color(246, 250, 246));
             UIManager.put("Table.selectionBackground", new Color(220, 239, 223));
             UIManager.put("Table.selectionForeground", new Color(42, 76, 53));
-            UIManager.put("Table.gridColor", new Color(226, 235, 227));
+            UIManager.put("Table.showHorizontalLines", true);
+            UIManager.put("Table.showVerticalLines", true);
+            UIManager.put("Table.intercellSpacing", new Dimension(1, 1));
+            UIManager.put("Table.gridColor", new Color(216, 222, 218));
             UIManager.put("TableHeader.background", new Color(235, 245, 236));
             UIManager.put("TableHeader.foreground", new Color(55, 92, 68));
         } catch (Exception e) {

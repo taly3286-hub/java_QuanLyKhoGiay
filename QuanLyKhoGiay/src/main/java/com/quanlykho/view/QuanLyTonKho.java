@@ -81,9 +81,18 @@ public class QuanLyTonKho extends JPanel {
 
         table = new JTable(model);
         table.setRowHeight(28);
+        table.setShowGrid(true);
+        table.setIntercellSpacing(new Dimension(1, 1));
+        table.setGridColor(new Color(216, 222, 218));
         table.getTableHeader().setFont(
                 new Font("Dialog", Font.BOLD, 12)
         );
+        int[] doRongCot = {65, 270, 130, 95, 95, 70, 105, 105, 110, 115};
+        for (int i = 0; i < doRongCot.length; i++) {
+            var cot = table.getColumnModel().getColumn(i);
+            cot.setPreferredWidth(doRongCot[i]);
+            cot.setWidth(doRongCot[i]);
+        }
 
         JScrollPane scrollPane = new JScrollPane(table);
 

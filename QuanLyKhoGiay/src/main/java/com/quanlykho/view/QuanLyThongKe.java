@@ -100,6 +100,15 @@ public class QuanLyThongKe extends JPanel {
 
         table = new JTable(model);
         table.setRowHeight(28);
+        table.setShowGrid(true);
+        table.setIntercellSpacing(new Dimension(1, 1));
+        table.setGridColor(new Color(216, 222, 218));
+        int[] doRongCot = {65, 320, 150, 130, 130, 140};
+        for (int i = 0; i < doRongCot.length; i++) {
+            var cot = table.getColumnModel().getColumn(i);
+            cot.setPreferredWidth(doRongCot[i]);
+            cot.setWidth(doRongCot[i]);
+        }
 
         JScrollPane scrollPane = new JScrollPane(table);
         scrollPane.setBorder(

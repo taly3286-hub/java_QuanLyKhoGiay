@@ -62,10 +62,12 @@ public class MainFrame extends JFrame {
         sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
 
         JLabel brand = new JLabel("QUẢN LÝ KHO HÀNG");
-        brand.setFont(new Font("Dialog", Font.BOLD, 17));
+        brand.setIcon(taoLogoCongTy());
+        brand.setIconTextGap(7);
+        brand.setFont(new Font("Dialog", Font.BOLD, 13));
         brand.setForeground(XANH_DAM_HON);
         brand.setAlignmentX(Component.LEFT_ALIGNMENT);
-        brand.setBorder(new EmptyBorder(0, 10, 0, 0));
+        brand.setBorder(new EmptyBorder(0, 0, 0, 0));
         sidebar.add(brand);
         sidebar.add(Box.createVerticalStrut(30));
 
@@ -121,6 +123,34 @@ public class MainFrame extends JFrame {
         btnDangXuat.addActionListener(e -> dangXuat());
         sidebar.add(btnDangXuat);
         return sidebar;
+    }
+
+    private Icon taoLogoCongTy() {
+        var resource = MainFrame.class.getResource("/com/quanlykho/icons/brand-mark.png");
+        if (resource == null) {
+            return null;
+        }
+        Image logo = new ImageIcon(resource).getImage();
+        return new Icon() {
+            @Override
+            public void paintIcon(Component component, Graphics graphics, int x, int y) {
+                Graphics2D g2 = (Graphics2D) graphics.create();
+                g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                        RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+                g2.drawImage(logo, x, y, 36, 23, component);
+                g2.dispose();
+            }
+
+            @Override
+            public int getIconWidth() {
+                return 36;
+            }
+
+            @Override
+            public int getIconHeight() {
+                return 23;
+            }
+        };
     }
 
     private Icon taoBieuTuongChucNang(String tenTrang) {

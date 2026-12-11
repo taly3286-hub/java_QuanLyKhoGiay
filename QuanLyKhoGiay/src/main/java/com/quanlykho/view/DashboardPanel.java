@@ -107,6 +107,10 @@ public class DashboardPanel extends JPanel {
         table.setAutoCreateRowSorter(true);
         table.getTableHeader().setFont(new Font("Dialog", Font.BOLD, 12));
         table.getTableHeader().setReorderingAllowed(false);
+        int[] doRongCot = {70, 285, 125, 80, 110, 110, 120};
+        for (int i = 0; i < doRongCot.length; i++) {
+            table.getColumnModel().getColumn(i).setPreferredWidth(doRongCot[i]);
+        }
 
         JScrollPane scroll = new JScrollPane(table);
         scroll.setBorder(BorderFactory.createLineBorder(new Color(221, 232, 223)));
