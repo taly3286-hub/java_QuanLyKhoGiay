@@ -117,11 +117,16 @@ public class QuanLyThongKe extends JPanel {
                 )
         );
 
-        // Đặt bảng o khu vuc chính
-        JPanel content = new JPanel(new BorderLayout(10, 10));
-        content.add(panelThongKe, BorderLayout.NORTH);
-        content.add(panelGiaTri, BorderLayout.CENTER);
-        content.add(scrollPane, BorderLayout.SOUTH);
+        // Gom số liệu phía trên bảng để các vùng không chèn lên nhau.
+        JPanel tongHop = new JPanel(new BorderLayout(0, 10));
+        tongHop.setOpaque(false);
+        tongHop.add(panelThongKe, BorderLayout.NORTH);
+        tongHop.add(panelGiaTri, BorderLayout.SOUTH);
+
+        JPanel content = new JPanel(new BorderLayout(0, 14));
+        content.setOpaque(false);
+        content.add(tongHop, BorderLayout.NORTH);
+        content.add(scrollPane, BorderLayout.CENTER);
 
         mainPanel.add(content, BorderLayout.CENTER);
 
