@@ -3,8 +3,8 @@ package com.quanlykho.view;
 import com.quanlykho.dao.AuthDAO;
 import com.quanlykho.util.GiaoDienUngDung;
 import java.awt.*;
-import java.awt.geom.AffineTransform;
-import java.awt.geom.RoundRectangle2D;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
@@ -23,7 +23,7 @@ public class LoginFrame extends JFrame {
     private final AuthDAO authDAO = new AuthDAO();
 
     public LoginFrame() {
-        setTitle("Đăng nhập | Quản lý kho hàng");
+        setTitle("Đăng nhập | Quản lý kho giấy");
         setSize(940, 600);
         setMinimumSize(new Dimension(900, 570));
         setLocationRelativeTo(null);
@@ -47,7 +47,7 @@ public class LoginFrame extends JFrame {
         panel.setBackground(Color.WHITE);
         panel.setBorder(new EmptyBorder(54, 52, 42, 52));
 
-        JLabel brand = new JLabel("KHO HÀNG");
+        JLabel brand = new JLabel("KHO GIẤY");
         brand.setFont(new Font("Dialog", Font.BOLD, 13));
         brand.setForeground(new Color(107, 157, 117));
         brand.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -98,26 +98,7 @@ public class LoginFrame extends JFrame {
     }
 
     private JPanel createArtworkPanel() {
-        JPanel panel = new PaperArtworkPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setBorder(new EmptyBorder(44, 32, 38, 32));
-
-        JLabel title = new JLabel("Quản lý kho hàng");
-        title.setFont(new Font("Dialog", Font.BOLD, 23));
-        title.setForeground(XANH_DAM);
-        title.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        JLabel subtitle = new JLabel("Gọn gàng trong từng quy trình");
-        subtitle.setFont(new Font("Dialog", Font.PLAIN, 14));
-        subtitle.setForeground(new Color(91, 121, 98));
-        subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        panel.add(Box.createVerticalGlue());
-        panel.add(title);
-        panel.add(Box.createVerticalStrut(8));
-        panel.add(subtitle);
-        panel.add(Box.createVerticalGlue());
-        return panel;
+        return new LoginSlideshowPanel();
     }
 
     private void addField(JPanel panel, String labelText, JTextField field) {
@@ -173,44 +154,156 @@ public class LoginFrame extends JFrame {
         }
     }
 
-    private static class PaperArtworkPanel extends JPanel {
-        PaperArtworkPanel() {
-            setOpaque(false);
+    private static class LoginSlideshowPanel extends JPanel {
+        private static final String[] SLIDE_PATHS = {
+            "/com/quanlykho/images/login-slide-1.png",
+            "/com/quanlykho/images/login-slide-2.png",
+            "/com/quanlykho/images/login-slide-3.png"
+        };
+
+        private final Image[] slides = new Image[SLIDE_PATHS.length];
+        private final Timer slideTimer;
+        private Timer fadeTimer;
+        private int currentSlide;
+        private int nextSlide = -1;
+        private float fadeProgress;
+
+        LoginSlideshowPanel() {
+            setOpaque(true);
+            setBackground(XANH_NEN);
+            for (int i = 0; i < SLIDE_PATHS.length; i++) {
+                var resource = LoginFrame.class.getResource(SLIDE_PATHS[i]);
+                if (resource != null) {
+                    slides[i] = new ImageIcon(resource).getImage();
+                }
+            }
+            slideTimer = new Timer(4200, e -> chuyenAnhTiepTheo());
+            slideTimer.setInitialDelay(2800);
+            setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            addMouseListener(new MouseAdapter() {
+                @Override
+                public void mouseClicked(MouseEvent e) {
+                    chonAnhTaiViTri(e.getX(), e.getY());
+                }
+            });
+        }
+
+        @Override
+        public void addNotify() {
+            super.addNotify();
+            slideTimer.start();
+        }
+
+        @Override
+        public void removeNotify() {
+            slideTimer.stop();
+            if (fadeTimer != null) {
+                fadeTimer.stop();
+                fadeTimer = null;
+            }
+            super.removeNotify();
         }
 
         @Override
         protected void paintComponent(Graphics graphics) {
             super.paintComponent(graphics);
             Graphics2D g = (Graphics2D) graphics.create();
-            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g.setPaint(new GradientPaint(0, 0, new Color(225, 241, 226),
-                    getWidth(), getHeight(), new Color(190, 222, 195)));
-            g.fillRect(0, 0, getWidth(), getHeight());
-
-            g.setColor(new Color(255, 255, 255, 105));
-            g.fillOval(getWidth() - 125, 30, 150, 150);
-            g.fillOval(-60, getHeight() - 150, 155, 155);
-
-            int x = (getWidth() - 190) / 2;
-            int y = (getHeight() - 170) / 2 - 14;
-            g.setColor(new Color(73, 115, 80, 35));
-            g.fill(new RoundRectangle2D.Float(x + 8, y + 14, 184, 150, 18, 18));
-
-            AffineTransform original = g.getTransform();
-            g.rotate(Math.toRadians(-5), getWidth() / 2.0, getHeight() / 2.0);
-            g.setColor(new Color(247, 251, 247));
-            g.fill(new RoundRectangle2D.Float(x + 18, y + 12, 158, 132, 12, 12));
-            g.setColor(new Color(172, 207, 177));
-            g.setStroke(new BasicStroke(2f));
-            g.draw(new RoundRectangle2D.Float(x + 18, y + 12, 158, 132, 12, 12));
-            g.setColor(new Color(119, 166, 127));
-            g.fill(new RoundRectangle2D.Float(x + 39, y + 39, 116, 9, 5, 5));
-            g.fill(new RoundRectangle2D.Float(x + 39, y + 62, 94, 7, 4, 4));
-            g.fill(new RoundRectangle2D.Float(x + 39, y + 82, 108, 7, 4, 4));
-            g.setColor(new Color(203, 228, 206));
-            g.fill(new RoundRectangle2D.Float(x + 39, y + 105, 74, 7, 4, 4));
-            g.setTransform(original);
+            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                    RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+            veAnh(g, slides[currentSlide], 1f);
+            if (nextSlide >= 0) {
+                veAnh(g, slides[nextSlide], fadeProgress);
+            }
+            g.setComposite(AlphaComposite.SrcOver);
+            veThanhChiBao(g);
             g.dispose();
+        }
+
+        private void veAnh(Graphics2D g, Image image, float opacity) {
+            if (image == null || getWidth() <= 0 || getHeight() <= 0) {
+                return;
+            }
+            int imageWidth = image.getWidth(this);
+            int imageHeight = image.getHeight(this);
+            if (imageWidth <= 0 || imageHeight <= 0) {
+                return;
+            }
+            double scale = Math.max(
+                    getWidth() / (double) imageWidth,
+                    getHeight() / (double) imageHeight
+            );
+            int width = (int) Math.ceil(imageWidth * scale);
+            int height = (int) Math.ceil(imageHeight * scale);
+            int x = (getWidth() - width) / 2;
+            int y = (getHeight() - height) / 2;
+
+            g.setComposite(AlphaComposite.SrcOver.derive(opacity));
+            g.drawImage(image, x, y, width, height, this);
+            g.setComposite(AlphaComposite.SrcOver);
+        }
+
+        private void veThanhChiBao(Graphics2D g) {
+            int cellWidth = 26;
+            int gap = 8;
+            int totalWidth = SLIDE_PATHS.length * cellWidth
+                    + (SLIDE_PATHS.length - 1) * gap;
+            int startX = (getWidth() - totalWidth) / 2;
+            int y = getHeight() - 22;
+
+            for (int i = 0; i < SLIDE_PATHS.length; i++) {
+                int barWidth = i == currentSlide ? cellWidth : 16;
+                int x = startX + i * (cellWidth + gap) + (cellWidth - barWidth) / 2;
+                g.setColor(i == currentSlide
+                        ? new Color(55, 92, 68, 225)
+                        : new Color(91, 121, 98, 145));
+                g.fillRoundRect(x, y, barWidth, 4, 4, 4);
+            }
+        }
+
+        private void chuyenAnhTiepTheo() {
+            if (nextSlide >= 0 || SLIDE_PATHS.length < 2) {
+                return;
+            }
+            nextSlide = (currentSlide + 1) % slides.length;
+            fadeProgress = 0f;
+            fadeTimer = new Timer(35, e -> {
+                fadeProgress = Math.min(1f, fadeProgress + 0.08f);
+                if (fadeProgress >= 1f) {
+                    currentSlide = nextSlide;
+                    nextSlide = -1;
+                    fadeTimer.stop();
+                    fadeTimer = null;
+                }
+                repaint();
+            });
+            fadeTimer.start();
+            repaint();
+        }
+
+        private void chonAnhTaiViTri(int x, int y) {
+            if (y < getHeight() - 42) {
+                return;
+            }
+            int cellWidth = 26;
+            int gap = 8;
+            int totalWidth = SLIDE_PATHS.length * cellWidth
+                    + (SLIDE_PATHS.length - 1) * gap;
+            int startX = (getWidth() - totalWidth) / 2;
+            for (int i = 0; i < SLIDE_PATHS.length; i++) {
+                int left = startX + i * (cellWidth + gap);
+                if (x >= left && x <= left + cellWidth) {
+                    if (fadeTimer != null) {
+                        fadeTimer.stop();
+                        fadeTimer = null;
+                    }
+                    currentSlide = i;
+                    nextSlide = -1;
+                    fadeProgress = 0f;
+                    slideTimer.restart();
+                    repaint();
+                    return;
+                }
+            }
         }
     }
 

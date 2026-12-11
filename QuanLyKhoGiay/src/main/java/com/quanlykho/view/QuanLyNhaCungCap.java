@@ -33,6 +33,7 @@ public class QuanLyNhaCungCap extends JPanel {
 
         // Form thong tin
         JPanel form = new JPanel(new GridBagLayout());
+        form.setBackground(Color.WHITE);
         form.setBorder(BorderFactory.createTitledBorder(
             "Thông tin nhà cung cấp"
         ));
@@ -86,13 +87,13 @@ public class QuanLyNhaCungCap extends JPanel {
         );
 
         table = new JTable(tableModel);
-        table.setFont(new Font("Dialog", Font.PLAIN, 14));
+        table.setFont(new Font("Dialog", Font.PLAIN, 15));
         table.getTableHeader().setFont(
-            new Font("Dialog", Font.BOLD, 14)
+            new Font("Dialog", Font.BOLD, 15)
         );
 
         table.setFillsViewportHeight(true);
-        table.setRowHeight(32);
+        table.setRowHeight(34);
         JScrollPane scroll = new JScrollPane(table);
         scroll.setBorder(BorderFactory.createTitledBorder(
             "Danh sách nhà cung cấp"
@@ -101,14 +102,17 @@ public class QuanLyNhaCungCap extends JPanel {
 
         // Tìm kiếm
         txtTimKiem = new JTextField();
-        txtTimKiem.setPreferredSize(new Dimension(200, 36));
+        txtTimKiem.setFont(new Font("Dialog", Font.PLAIN, 15));
+        txtTimKiem.setPreferredSize(new Dimension(220, 38));
         txtTimKiem.putClientProperty("JComponent.roundRect", true);
 
         JButton btnTim = new JButton("Tìm kiếm");
         JButton btnTaiLai = new JButton("Hiện tất cả");
 
         JPanel searchField = new JPanel(new BorderLayout(8, 0));
-        searchField.add(new JLabel("Tên hoặc số điện thoại"), BorderLayout.WEST);
+        JLabel lblTimKiem = new JLabel("Tên hoặc số điện thoại");
+        lblTimKiem.setFont(new Font("Dialog", Font.PLAIN, 15));
+        searchField.add(lblTimKiem, BorderLayout.WEST);
         searchField.add(txtTimKiem, BorderLayout.CENTER);
 
         JPanel searchButtons = new JPanel(
@@ -188,19 +192,25 @@ public class QuanLyNhaCungCap extends JPanel {
         JPanel panel, int row, String label, JTextField field
     ) {
 
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(5, 10, 5, 10);
-        gbc.fill = GridBagConstraints.HORIZONTAL;
+        JLabel lbl = new JLabel(label);
+        lbl.setFont(new Font("Dialog", Font.PLAIN, 15));
+        field.setFont(new Font("Dialog", Font.PLAIN, 15));
+        field.setPreferredSize(new Dimension(300, 38));
 
-        gbc.gridx = 0;
-        gbc.gridy = row;
-        gbc.weightx = 0.3;
-        panel.add(new JLabel(label), gbc);
+        GridBagConstraints labelConstraints = new GridBagConstraints();
+        labelConstraints.gridx = 0;
+        labelConstraints.gridy = row;
+        labelConstraints.anchor = GridBagConstraints.WEST;
+        labelConstraints.insets = new Insets(6, 8, 6, 12);
+        panel.add(lbl, labelConstraints);
 
-        gbc.gridx = 1;
-        gbc.weightx = 0.7;
-        field.setPreferredSize(new Dimension(280, 36));
-        panel.add(field, gbc);
+        GridBagConstraints fieldConstraints = new GridBagConstraints();
+        fieldConstraints.gridx = 1;
+        fieldConstraints.gridy = row;
+        fieldConstraints.weightx = 1;
+        fieldConstraints.fill = GridBagConstraints.HORIZONTAL;
+        fieldConstraints.insets = new Insets(6, 0, 6, 8);
+        panel.add(field, fieldConstraints);
     }
 
     private void styleButton(JButton button, Color color) {
@@ -208,7 +218,7 @@ public class QuanLyNhaCungCap extends JPanel {
         button.setForeground(button.getText().equals("XÓA")
                 ? new Color(156, 60, 55)
                 : color.getGreen() < 150 ? Color.WHITE : new Color(42, 76, 53));
-        button.setFont(new Font("Dialog", Font.BOLD, 13));
+        button.setFont(new Font("Dialog", Font.BOLD, 14));
         button.setFocusPainted(false);
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         button.setMargin(new Insets(7, 16, 7, 16));

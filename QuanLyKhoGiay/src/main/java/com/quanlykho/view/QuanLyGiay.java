@@ -9,11 +9,11 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
-/** Màn hình quản lý hàng hóa, dùng chung một biểu mẫu cho thêm và sửa. */
+/** Màn hình quản lý sản phẩm giấy, dùng chung biểu mẫu thêm và sửa. */
 public class QuanLyGiay extends JPanel {
 
     private static final String[] COT_HANG = {
-        "Mã hàng", "Tên hàng", "Mã loại", "Loại hàng", "Định lượng",
+        "Mã giấy", "Tên giấy", "Mã loại", "Loại giấy", "Định lượng",
         "Kích thước", "Đơn vị tính", "Số lượng tồn", "Tồn tối thiểu", "Đơn giá"
     };
 
@@ -40,10 +40,10 @@ public class QuanLyGiay extends JPanel {
         JPanel header = new JPanel();
         header.setOpaque(false);
         header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
-        JLabel title = new JLabel("Danh sách hàng hóa");
+        JLabel title = new JLabel("Danh sách sản phẩm giấy");
         title.setFont(new Font("Dialog", Font.BOLD, 20));
         title.setForeground(new Color(42, 76, 53));
-        JLabel subtitle = new JLabel("Tìm kiếm, thêm hoặc cập nhật thông tin hàng hóa.");
+        JLabel subtitle = new JLabel("Tìm kiếm, thêm hoặc cập nhật thông tin sản phẩm giấy.");
         subtitle.setFont(new Font("Dialog", Font.PLAIN, 13));
         subtitle.setForeground(new Color(101, 119, 105));
         header.add(title);
@@ -52,7 +52,7 @@ public class QuanLyGiay extends JPanel {
 
         JPanel searchLine = new JPanel(new BorderLayout(10, 0));
         searchLine.setOpaque(false);
-        JLabel searchLabel = new JLabel("Tên hàng");
+        JLabel searchLabel = new JLabel("Tên giấy");
         searchLabel.setLabelFor(txtTimKiem);
         searchLine.add(searchLabel, BorderLayout.WEST);
         txtTimKiem.setPreferredSize(new Dimension(220, 36));
@@ -66,9 +66,9 @@ public class QuanLyGiay extends JPanel {
         searchActions.add(btnHienTatCa);
         searchLine.add(searchActions, BorderLayout.EAST);
 
-        JButton btnThem = taoNut("Thêm hàng", false);
-        btnSua = taoNut("Sửa hàng", false);
-        btnXoa = taoNut("Xóa hàng", true);
+        JButton btnThem = taoNut("Thêm giấy", false);
+        btnSua = taoNut("Sửa giấy", false);
+        btnXoa = taoNut("Xóa giấy", true);
         btnSua.setEnabled(false);
         btnXoa.setEnabled(false);
         JPanel recordActions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
@@ -205,13 +205,13 @@ public class QuanLyGiay extends JPanel {
         }
         table.clearSelection();
         lblTrangThai.setForeground(new Color(101, 119, 105));
-        lblTrangThai.setText("Đang hiển thị " + tableModel.getRowCount() + " hàng hóa.");
+        lblTrangThai.setText("Đang hiển thị " + tableModel.getRowCount() + " sản phẩm giấy.");
     }
 
     private void suaHang() {
         int row = table.getSelectedRow();
         if (row < 0) {
-            thongBao("Vui lòng chọn hàng cần sửa.");
+            thongBao("Vui lòng chọn sản phẩm giấy cần sửa.");
             return;
         }
         moFormHang(true, row);
@@ -220,14 +220,14 @@ public class QuanLyGiay extends JPanel {
     private void xoaHang() {
         int row = table.getSelectedRow();
         if (row < 0) {
-            thongBao("Vui lòng chọn hàng cần xóa.");
+            thongBao("Vui lòng chọn sản phẩm giấy cần xóa.");
             return;
         }
 
         int maHang = Integer.parseInt(tableModel.getValueAt(row, 0).toString());
         int confirm = JOptionPane.showConfirmDialog(
                 this,
-                "Bạn có chắc chắn muốn xóa hàng này?",
+                "Bạn có chắc chắn muốn xóa sản phẩm giấy này?",
                 "Xác nhận xóa",
                 JOptionPane.YES_NO_OPTION
         );
@@ -237,7 +237,7 @@ public class QuanLyGiay extends JPanel {
 
         try {
             if (dao.delete(maHang)) {
-                thongBao("Xóa hàng thành công.");
+                thongBao("Xóa sản phẩm giấy thành công.");
                 taiDanhSach();
             }
         } catch (Exception e) {
@@ -245,13 +245,13 @@ public class QuanLyGiay extends JPanel {
         }
     }
 
-    /** Mở cùng một biểu mẫu cho cả thao tác thêm và cập nhật hàng hóa. */
+    /** Mở cùng một biểu mẫu cho thao tác thêm và cập nhật sản phẩm giấy. */
     private void moFormHang(boolean sua, int row) {
         if (danhSachLoai == null || danhSachLoai.isEmpty()) {
             taiDanhSachLoai();
         }
         if (danhSachLoai == null || danhSachLoai.isEmpty()) {
-            thongBao("Chưa có loại hàng để chọn. Vui lòng kiểm tra danh sách loại hàng.");
+            thongBao("Chưa có loại giấy để chọn. Vui lòng kiểm tra danh sách loại giấy.");
             return;
         }
 
@@ -278,16 +278,16 @@ public class QuanLyGiay extends JPanel {
         }
 
         JPanel form = new JPanel(new GridBagLayout());
-        addFormRow(form, 0, 0, "Mã hàng", txtMaHang);
-        addFormRow(form, 0, 2, "Tên hàng", txtTenHang);
-        addFormRow(form, 1, 0, "Loại hàng", cboLoaiHang);
+        addFormRow(form, 0, 0, "Mã giấy", txtMaHang);
+        addFormRow(form, 0, 2, "Tên giấy", txtTenHang);
+        addFormRow(form, 1, 0, "Loại giấy", cboLoaiHang);
         addFormRow(form, 1, 2, "Định lượng (gsm)", txtDinhLuong);
         addFormRow(form, 2, 0, "Kích thước", txtKichThuoc);
         addFormRow(form, 2, 2, "Đơn vị tính", txtDonVi);
         addFormRow(form, 3, 0, "Tồn tối thiểu", txtTonToiThieu);
         addFormRow(form, 3, 2, "Đơn giá", txtDonGia);
 
-        JLabel title = new JLabel(sua ? "Cập nhật thông tin hàng hóa" : "Thêm hàng hóa mới");
+        JLabel title = new JLabel(sua ? "Cập nhật thông tin sản phẩm giấy" : "Thêm sản phẩm giấy mới");
         title.setFont(new Font("Dialog", Font.BOLD, 19));
         title.setForeground(new Color(42, 76, 53));
         JLabel subtitle = new JLabel("Nhập đầy đủ thông tin vào biểu mẫu bên dưới.");
@@ -307,7 +307,7 @@ public class QuanLyGiay extends JPanel {
         formCard.add(form, BorderLayout.CENTER);
 
         JButton btnHuy = new JButton("Hủy");
-        JButton btnLuu = new JButton(sua ? "Lưu thay đổi" : "Thêm hàng");
+        JButton btnLuu = new JButton(sua ? "Lưu thay đổi" : "Thêm giấy");
         for (JButton button : new JButton[]{btnHuy, btnLuu}) {
             button.setFont(new Font("Dialog", Font.BOLD, 13));
             button.setFocusPainted(false);
@@ -328,7 +328,7 @@ public class QuanLyGiay extends JPanel {
 
         Window owner = SwingUtilities.getWindowAncestor(this);
         JDialog dialog = new JDialog(owner,
-                sua ? "Sửa hàng hóa" : "Thêm hàng hóa",
+                sua ? "Sửa sản phẩm giấy" : "Thêm sản phẩm giấy",
                 Dialog.ModalityType.APPLICATION_MODAL);
         dialog.setContentPane(dialogContent);
         dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
@@ -346,7 +346,7 @@ public class QuanLyGiay extends JPanel {
                 String tenLoai = (String) cboLoaiHang.getSelectedItem();
                 Integer maLoai = danhSachLoai.get(tenLoai);
                 if (maLoai == null) {
-                    thongBao(dialog, "Không xác định được loại hàng đã chọn.");
+                    thongBao(dialog, "Không xác định được loại giấy đã chọn.");
                     return;
                 }
                 Integer dinhLuong = txtDinhLuong.getText().trim().isEmpty()
@@ -366,9 +366,9 @@ public class QuanLyGiay extends JPanel {
                     dialog.dispose();
                     txtTimKiem.setText("");
                     taiDanhSach();
-                    thongBao(sua ? "Cập nhật hàng thành công." : "Thêm hàng thành công.");
+                    thongBao(sua ? "Cập nhật sản phẩm giấy thành công." : "Thêm sản phẩm giấy thành công.");
                 } else {
-                    thongBao(dialog, "Chưa lưu được hàng hóa. Vui lòng thử lại.");
+                    thongBao(dialog, "Chưa lưu được sản phẩm giấy. Vui lòng thử lại.");
                 }
             } catch (Exception ex) {
                 thongBao(dialog, ThongDiepLoi.chuanHoa(ex.getMessage()));
@@ -381,12 +381,12 @@ public class QuanLyGiay extends JPanel {
             JTextField txtDinhLuong, JTextField txtKichThuoc, JTextField txtDonVi,
             JTextField txtTonToiThieu, JTextField txtDonGia) {
         if (txtTenHang.getText().trim().isEmpty()) {
-            thongBao("Vui lòng nhập tên hàng.");
+            thongBao("Vui lòng nhập tên giấy.");
             txtTenHang.requestFocusInWindow();
             return false;
         }
         if (cboLoaiHang.getSelectedItem() == null) {
-            thongBao("Vui lòng chọn loại hàng.");
+            thongBao("Vui lòng chọn loại giấy.");
             return false;
         }
         if (txtKichThuoc.getText().trim().isEmpty()

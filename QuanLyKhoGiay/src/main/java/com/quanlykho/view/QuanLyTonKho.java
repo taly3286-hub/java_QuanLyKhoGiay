@@ -50,9 +50,9 @@ public class QuanLyTonKho extends JPanel {
         JButton btnTim = new JButton("Tìm kiếm");
         JButton btnLamMoi = new JButton("Làm mới");
 
-        chkSapHet = new JCheckBox("Chỉ hiển thị hàng sắp hết");
+        chkSapHet = new JCheckBox("Chỉ hiển thị giấy sắp hết");
 
-        panelTimKiem.add(new JLabel("Tên hàng:"));
+        panelTimKiem.add(new JLabel("Tên giấy:"));
         panelTimKiem.add(txtTimKiem);
         panelTimKiem.add(btnTim);
         panelTimKiem.add(btnLamMoi);
@@ -61,9 +61,9 @@ public class QuanLyTonKho extends JPanel {
         // Bang du lieu
         model = new DefaultTableModel(
                 new String[]{
-                    "Mã hàng",
-                    "Tên hàng",
-                    "Loại hàng",
+                    "Mã giấy",
+                    "Tên giấy",
+                    "Loại giấy",
                     "Định lượng",
                     "Kích thước",
                     "Đơn vị",
@@ -152,9 +152,9 @@ public class QuanLyTonKho extends JPanel {
                     String trangThai;
 
                     if (soLuongTon <= tonToiThieu) {
-                        trangThai = "Sắp hết hàng";
+                        trangThai = "Sắp hết giấy";
                     } else {
-                        trangThai = "Còn hàng";
+                        trangThai = "Còn trong kho";
                     }
 
                     model.addRow(new Object[]{

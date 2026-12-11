@@ -25,14 +25,14 @@ public class QuanLyLoaiGiay extends JFrame {
     private final LoaiGiayDAO dao = new LoaiGiayDAO();
 
     public QuanLyLoaiGiay() {
-        setTitle("QUẢN LÝ LOẠI HÀNG");
+        setTitle("QUẢN LÝ LOẠI GIẤY");
         setSize(950, 600);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout(10, 10));
 
         // Tiêu đề
-        JLabel title = new JLabel("QUẢN LÝ LOẠI HÀNG");
+        JLabel title = new JLabel("QUẢN LÝ LOẠI GIẤY");
         title.setFont(new Font("Dialog", Font.BOLD, 25));
         title.setForeground(new Color(55, 92, 68));
         title.setBorder(new EmptyBorder(20, 20, 10, 20));
@@ -42,7 +42,7 @@ public class QuanLyLoaiGiay extends JFrame {
         // Khu vực nhap thong tin
         JPanel formPanel = new JPanel(new GridBagLayout());
         formPanel.setBorder(BorderFactory.createTitledBorder(
-            "Thông tin loại hàng"
+            "Thông tin loại giấy"
         ));
 
         GridBagConstraints gbc = new GridBagConstraints();
@@ -56,7 +56,7 @@ public class QuanLyLoaiGiay extends JFrame {
         txtMoTa = new JTextField();
 
         addFormRow(formPanel, gbc, 0, "Mã loại:", txtMaLoai);
-        addFormRow(formPanel, gbc, 1, "Tên loại hàng:", txtTenLoai);
+        addFormRow(formPanel, gbc, 1, "Tên loại giấy:", txtTenLoai);
         addFormRow(formPanel, gbc, 2, "Mô tả:", txtMoTa);
 
         // Các nút chuc nang
@@ -86,7 +86,7 @@ public class QuanLyLoaiGiay extends JFrame {
 
         // Bang danh sach
         tableModel = new DefaultTableModel(
-            new String[]{"Mã loại", "Tên loại hàng", "Mô tả"}, 0
+            new String[]{"Mã loại", "Tên loại giấy", "Mô tả"}, 0
         );
 
         table = new JTable(tableModel);
@@ -98,7 +98,7 @@ public class QuanLyLoaiGiay extends JFrame {
 
         JScrollPane scrollPane = new JScrollPane(table);
         scrollPane.setBorder(BorderFactory.createTitledBorder(
-            "Danh sách loại hàng"
+            "Danh sách loại giấy"
         ));
 
         // Tìm kiếm
@@ -211,7 +211,7 @@ public class QuanLyLoaiGiay extends JFrame {
 
         if (ten.isEmpty()) {
             JOptionPane.showMessageDialog(
-                this, "Vui lòng nhập tên loại hàng!"
+                this, "Vui lòng nhập tên loại giấy!"
             );
             txtTenLoai.requestFocus();
             return;
@@ -220,7 +220,7 @@ public class QuanLyLoaiGiay extends JFrame {
         try {
             if (dao.insert(ten, moTa)) {
                 JOptionPane.showMessageDialog(
-                    this, "Thêm loại hàng thành công!"
+                    this, "Thêm loại giấy thành công!"
                 );
                 lamMoi();
             }
@@ -234,7 +234,7 @@ public class QuanLyLoaiGiay extends JFrame {
 
         if (txtMaLoai.getText().isEmpty()) {
             JOptionPane.showMessageDialog(
-                this, "Vui lòng chọn loại hàng cần sửa trên bảng!"
+                this, "Vui lòng chọn loại giấy cần sửa trên bảng!"
             );
             return;
         }
@@ -244,7 +244,7 @@ public class QuanLyLoaiGiay extends JFrame {
 
         if (ten.isEmpty()) {
             JOptionPane.showMessageDialog(
-                this, "Tên loại hàng không được để trống!"
+                this, "Tên loại giấy không được để trống!"
             );
             return;
         }
@@ -268,14 +268,14 @@ public class QuanLyLoaiGiay extends JFrame {
 
         if (txtMaLoai.getText().isEmpty()) {
             JOptionPane.showMessageDialog(
-                this, "Vui lòng chọn loại hàng cần xóa!"
+                this, "Vui lòng chọn loại giấy cần xóa!"
             );
             return;
         }
 
         int confirm = JOptionPane.showConfirmDialog(
             this,
-            "Bạn có chắc chắn muốn xóa loại hàng này?",
+            "Bạn có chắc chắn muốn xóa loại giấy này?",
             "Xác nhận xóa",
             JOptionPane.YES_NO_OPTION
         );
@@ -289,7 +289,7 @@ public class QuanLyLoaiGiay extends JFrame {
 
             if (dao.delete(ma)) {
                 JOptionPane.showMessageDialog(
-                    this, "Xóa loại hàng thành công!"
+                    this, "Xóa loại giấy thành công!"
                 );
                 lamMoi();
             }

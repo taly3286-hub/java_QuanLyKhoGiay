@@ -31,7 +31,7 @@ public class MainFrame extends JFrame {
     private String currentPage = "";
 
     public MainFrame() {
-        setTitle("Quản lý kho hàng");
+        setTitle("Quản lý kho giấy");
         setSize(1280, 760);
         setMinimumSize(new Dimension(1000, 650));
         setLocationRelativeTo(null);
@@ -46,7 +46,7 @@ public class MainFrame extends JFrame {
 
     private void setPageFactories() {
         pageFactories.put("Tổng quan", DashboardPanel::new);
-        pageFactories.put("Hàng hóa", QuanLyGiay::new);
+        pageFactories.put("Sản phẩm giấy", QuanLyGiay::new);
         pageFactories.put("Nhà cung cấp", QuanLyNhaCungCap::new);
         pageFactories.put("Nhập kho", QuanLyPhieuNhap::new);
         pageFactories.put("Xuất kho", QuanLyPhieuXuat::new);
@@ -61,7 +61,7 @@ public class MainFrame extends JFrame {
         sidebar.setBorder(new EmptyBorder(24, 14, 18, 14));
         sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
 
-        JLabel brand = new JLabel("QUẢN LÝ KHO HÀNG");
+        JLabel brand = new JLabel("QUẢN LÝ KHO GIẤY");
         brand.setIcon(taoLogoCongTy());
         brand.setIconTextGap(7);
         brand.setFont(new Font("Dialog", Font.BOLD, 13));
@@ -155,7 +155,7 @@ public class MainFrame extends JFrame {
 
     private Icon taoBieuTuongChucNang(String tenTrang) {
         String tepBieuTuong = switch (tenTrang) {
-            case "Hàng hóa" -> "goods.png";
+            case "Sản phẩm giấy" -> "goods.png";
             case "Nhà cung cấp" -> "supplier.png";
             case "Nhập kho" -> "inbound.png";
             case "Xuất kho" -> "outbound.png";
@@ -249,12 +249,12 @@ public class MainFrame extends JFrame {
 
     private String moTaTrang(String name) {
         return switch (name) {
-            case "Tổng quan" -> "Số liệu kho và danh sách hàng hóa hiện có";
-            case "Hàng hóa" -> "Tìm kiếm, thêm và cập nhật hàng hóa";
+            case "Tổng quan" -> "Số liệu kho và danh sách sản phẩm giấy hiện có";
+            case "Sản phẩm giấy" -> "Tìm kiếm, thêm và cập nhật sản phẩm giấy";
             case "Nhà cung cấp" -> "Quản lý thông tin nhà cung cấp";
             case "Nhập kho" -> "Lập phiếu nhập và cập nhật số lượng tồn";
             case "Xuất kho" -> "Lập phiếu xuất và cập nhật số lượng tồn";
-            case "Tồn kho" -> "Theo dõi số lượng hàng sắp hết";
+            case "Tồn kho" -> "Theo dõi số lượng giấy sắp hết";
             case "Thống kê" -> "Báo cáo nhập, xuất và giá trị tồn kho";
             default -> "";
         };

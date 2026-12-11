@@ -39,19 +39,20 @@ public class QuanLyPhieuXuat extends JPanel {
         title.setFont(new Font("Dialog", Font.BOLD, 24));
         title.setForeground(new Color(55, 92, 68));
 
-        JPanel top = new JPanel(new GridLayout(3, 2, 10, 8));
+        JPanel top = new JPanel(new GridBagLayout());
         top.setBackground(Color.WHITE);
 
         txtNguoiNhan = new JTextField();
         txtDiaChi = new JTextField();
         txtGhiChu = new JTextArea(2, 20);
-
-        top.add(new JLabel("Tên người nhận:"));
-        top.add(txtNguoiNhan);
-        top.add(new JLabel("Địa chỉ:"));
-        top.add(txtDiaChi);
-        top.add(new JLabel("Ghi chú:"));
-        top.add(new JScrollPane(txtGhiChu));
+        txtGhiChu.setLineWrap(true);
+        txtGhiChu.setWrapStyleWord(true);
+        txtGhiChu.setFont(new Font("Dialog", Font.PLAIN, 15));
+        JScrollPane ghiChuScroll = new JScrollPane(txtGhiChu);
+        ghiChuScroll.setPreferredSize(new Dimension(200, 56));
+        addFormRow(top, 0, "Tên người nhận:", txtNguoiNhan);
+        addFormRow(top, 1, "Địa chỉ:", txtDiaChi);
+        addFormRow(top, 2, "Ghi chú:", ghiChuScroll);
 
         JPanel input = new JPanel(new GridLayout(2, 3, 10, 8));
         input.setBackground(Color.WHITE);
@@ -60,15 +61,18 @@ public class QuanLyPhieuXuat extends JPanel {
         txtSoLuong = new JTextField();
         txtDonGia = new JTextField();
 
-        input.add(new JLabel("Tên hàng:"));
-        input.add(new JLabel("Số lượng xuất:"));
-        input.add(new JLabel("Đơn giá:"));
+        input.add(formLabel("Tên giấy:"));
+        input.add(formLabel("Số lượng xuất:"));
+        input.add(formLabel("Đơn giá:"));
 
         input.add(cboGiay);
         input.add(txtSoLuong);
         input.add(txtDonGia);
+        cboGiay.setFont(new Font("Dialog", Font.PLAIN, 15));
+        txtSoLuong.setFont(new Font("Dialog", Font.PLAIN, 15));
+        txtDonGia.setFont(new Font("Dialog", Font.PLAIN, 15));
 
-        JButton btnThem = new JButton("THÊM HÀNG");
+        JButton btnThem = new JButton("THÊM GIẤY");
         JButton btnXoa = new JButton("XÓA DÒNG");
         JButton btnLuu = new JButton("LƯU PHIẾU XUẤT");
 
@@ -81,9 +85,12 @@ public class QuanLyPhieuXuat extends JPanel {
 
         btnLuu.setBackground(new Color(199, 225, 203));
         btnLuu.setForeground(new Color(42, 76, 53));
+        btnThem.setFont(new Font("Dialog", Font.BOLD, 14));
+        btnXoa.setFont(new Font("Dialog", Font.BOLD, 14));
+        btnLuu.setFont(new Font("Dialog", Font.BOLD, 14));
 
         model = new DefaultTableModel(
-                new String[]{"Mã hàng", "Tên hàng", "Số lượng",
+                new String[]{"Mã giấy", "Tên giấy", "Số lượng",
                     "Đơn giá", "Thành tiền"}, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -92,7 +99,9 @@ public class QuanLyPhieuXuat extends JPanel {
         };
 
         table = new JTable(model);
-        table.setRowHeight(28);
+        table.setFont(new Font("Dialog", Font.PLAIN, 15));
+        table.getTableHeader().setFont(new Font("Dialog", Font.BOLD, 14));
+        table.setRowHeight(32);
 
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         buttons.add(btnThem);
@@ -120,6 +129,34 @@ public class QuanLyPhieuXuat extends JPanel {
         btnThem.addActionListener(e -> themGiay());
         btnXoa.addActionListener(e -> xoaDong());
         btnLuu.addActionListener(e -> luuPhieu());
+    }
+
+    private JLabel formLabel(String text) {
+        JLabel label = new JLabel(text);
+        label.setFont(new Font("Dialog", Font.PLAIN, 15));
+        return label;
+    }
+
+    private void addFormRow(JPanel panel, int row, String text, JComponent field) {
+        JLabel label = formLabel(text);
+        GridBagConstraints labelConstraints = new GridBagConstraints();
+        labelConstraints.gridx = 0;
+        labelConstraints.gridy = row;
+        labelConstraints.anchor = GridBagConstraints.WEST;
+        labelConstraints.insets = new Insets(5, 0, 5, 12);
+        panel.add(label, labelConstraints);
+
+        if (!(field instanceof JScrollPane)) {
+            field.setFont(new Font("Dialog", Font.PLAIN, 15));
+            field.setPreferredSize(new Dimension(200, 38));
+        }
+        GridBagConstraints fieldConstraints = new GridBagConstraints();
+        fieldConstraints.gridx = 1;
+        fieldConstraints.gridy = row;
+        fieldConstraints.weightx = 1;
+        fieldConstraints.fill = GridBagConstraints.HORIZONTAL;
+        fieldConstraints.insets = new Insets(5, 0, 5, 0);
+        panel.add(field, fieldConstraints);
     }
 
     private static class ComboItem {
@@ -157,7 +194,7 @@ public class QuanLyPhieuXuat extends JPanel {
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this,
-                    "Lỗi tải danh sách hàng: " + e.getMessage());
+                    "Lỗi tải danh sách giấy: " + e.getMessage());
         }
     }
 
@@ -167,7 +204,7 @@ public class QuanLyPhieuXuat extends JPanel {
 
             if (giay == null) {
                 JOptionPane.showMessageDialog(this,
-                        "Không có hàng trong danh sách!");
+                        "Không có giấy trong danh sách!");
                 return;
             }
 
@@ -191,7 +228,7 @@ public class QuanLyPhieuXuat extends JPanel {
                 try (ResultSet rs = ps.executeQuery()) {
                     if (!rs.next()) {
                         JOptionPane.showMessageDialog(this,
-                                "Không tìm thấy hàng!");
+                                "Không tìm thấy giấy!");
                         return;
                     }
 
@@ -257,7 +294,7 @@ public class QuanLyPhieuXuat extends JPanel {
 
         if (danhSach.isEmpty()) {
             JOptionPane.showMessageDialog(this,
-                    "Hãy thêm ít nhất một loại hàng!");
+                    "Hãy thêm ít nhất một loại giấy!");
             return;
         }
 

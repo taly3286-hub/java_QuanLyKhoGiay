@@ -55,7 +55,7 @@ public class QuanLyThongKe extends JPanel {
         lblTongTon = new JLabel("0");
 
         panelThongKe.add(
-                taoThe("Tổng mặt hàng", lblSoMatHang,
+                taoThe("Tổng sản phẩm giấy", lblSoMatHang,
                         new Color(174, 216, 181))
         );
 
@@ -74,7 +74,7 @@ public class QuanLyThongKe extends JPanel {
                         new Color(99, 148, 109))
         );
 
-        lblGiaTriTon = new JLabel("Tổng giá trị hàng tồn kho: 0 VND");
+        lblGiaTriTon = new JLabel("Tổng giá trị giấy tồn kho: 0 VND");
         lblGiaTriTon.setFont(new Font("Dialog", Font.BOLD, 17));
         lblGiaTriTon.setForeground(new Color(55, 92, 68));
 
@@ -84,9 +84,9 @@ public class QuanLyThongKe extends JPanel {
         // Bang chi tiết
         model = new DefaultTableModel(
                 new String[]{
-                    "Mã hàng",
-                    "Tên hàng",
-                    "Loại hàng",
+                    "Mã giấy",
+                    "Tên giấy",
+                    "Loại giấy",
                     "Tổng nhập",
                     "Tổng xuất",
                     "Tồn hiện tại"
@@ -113,7 +113,7 @@ public class QuanLyThongKe extends JPanel {
         JScrollPane scrollPane = new JScrollPane(table);
         scrollPane.setBorder(
                 BorderFactory.createTitledBorder(
-                        "Báo cáo nhập - xuất - tồn theo mặt hàng"
+                        "Báo cáo nhập - xuất - tồn theo sản phẩm giấy"
                 )
         );
 
@@ -210,7 +210,7 @@ public class QuanLyThongKe extends JPanel {
                         );
 
                 lblGiaTriTon.setText(
-                        "Tổng giá trị hàng tồn kho: "
+                        "Tổng giá trị giấy tồn kho: "
                         + nf.format(rs.getBigDecimal("GiaTriTon"))
                         + " VND"
                 );

@@ -15,7 +15,7 @@ import java.sql.ResultSet;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 
-/** Dashboard tổng quan với số liệu và danh sách hàng hóa lấy từ MySQL. */
+/** Dashboard tổng quan với số liệu và danh sách giấy lấy từ MySQL. */
 public class DashboardPanel extends JPanel {
 
     private static final Color XANH_DAM = new Color(55, 92, 68);
@@ -26,7 +26,7 @@ public class DashboardPanel extends JPanel {
     private final JTextField txtTimKiem = new JTextField(22);
     private final JTable table = new JTable();
     private final DefaultTableModel tableModel = new DefaultTableModel(
-            new String[]{"Mã hàng", "Tên hàng", "Loại hàng", "Đơn vị tính",
+            new String[]{"Mã giấy", "Tên giấy", "Loại giấy", "Đơn vị tính",
                 "Số lượng tồn", "Tồn tối thiểu", "Đơn giá"}, 0) {
         @Override
         public boolean isCellEditable(int row, int column) {
@@ -63,15 +63,15 @@ public class DashboardPanel extends JPanel {
     private void taoGiaoDien() {
         JPanel cards = new JPanel(new GridLayout(1, 4, 14, 0));
         cards.setOpaque(false);
-        cards.add(taoTheThongKe("Hàng hóa", lblSanPham, "Danh mục hàng hiện có"));
+        cards.add(taoTheThongKe("Sản phẩm giấy", lblSanPham, "Danh mục giấy hiện có"));
         cards.add(taoTheThongKe("Nhà cung cấp", lblNhaCungCap, "Danh sách nhà cung cấp"));
         cards.add(taoTheThongKe("Phiếu nhập", lblPhieuNhap, "Tổng phiếu nhập kho"));
-        cards.add(taoTheThongKe("Tổng tồn kho", lblTongTon, "Tổng số lượng hàng"));
+        cards.add(taoTheThongKe("Tổng tồn kho", lblTongTon, "Tổng số lượng giấy"));
 
-        JLabel title = new JLabel("Hàng hóa trong kho");
+        JLabel title = new JLabel("Sản phẩm giấy trong kho");
         title.setFont(new Font("Dialog", Font.BOLD, 19));
         title.setForeground(XANH_DAM);
-        JLabel subtitle = new JLabel("Danh sách hàng hóa được cập nhật trực tiếp từ kho.");
+        JLabel subtitle = new JLabel("Danh sách giấy được cập nhật trực tiếp từ kho.");
         subtitle.setFont(new Font("Dialog", Font.PLAIN, 13));
         subtitle.setForeground(new Color(101, 119, 105));
 
@@ -89,7 +89,7 @@ public class DashboardPanel extends JPanel {
         JButton btnTaiLai = taoNut("Làm mới", true);
         JPanel search = new JPanel(new FlowLayout(FlowLayout.LEFT, 9, 0));
         search.setOpaque(false);
-        search.add(new JLabel("Tên hàng"));
+        search.add(new JLabel("Tên giấy"));
         search.add(txtTimKiem);
         search.add(btnTim);
         search.add(btnTaiLai);
@@ -235,7 +235,7 @@ public class DashboardPanel extends JPanel {
                             ? giayDAO.getAll()
                             : giayDAO.search(tuKhoa);
                 } catch (Exception e) {
-                    loiSanPham = "Không tải được danh sách hàng hóa: "
+                    loiSanPham = "Không tải được danh sách sản phẩm giấy: "
                             + ThongDiepLoi.chuanHoa(e.getMessage());
                 }
 
@@ -274,7 +274,7 @@ public class DashboardPanel extends JPanel {
                     lblTrangThai.setText(ketQua.sanPham() == null
                             ? loi
                             : "Đang hiển thị " + ketQua.sanPham().getRowCount()
-                                    + " hàng hóa." + (loi.isEmpty() ? "" : "  •  " + loi));
+                                    + " sản phẩm giấy." + (loi.isEmpty() ? "" : "  •  " + loi));
                 } catch (CancellationException e) {
                     // Bỏ qua kết quả của yêu cầu đã được thay thế.
                 } catch (InterruptedException e) {
